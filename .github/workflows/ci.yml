@@ -1,0 +1,19 @@
+# run 3 copies of the current job in parallel
+name: Cypress tests 🧪
+on: push
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        containers: [1, 2, 3, 4, 5]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run Split Cypress Tests
+        uses: cypress-io/github-action@v5
+    # pass the machine index and the total number
+    env:
+      SPLIT: ${{ strategy.job-total }}
+      SPLIT_INDEX: ${{ strategy.job-index }}
